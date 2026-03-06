@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThamizhiMorph - Tamil Morphological Analyser</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">Tamil Morphological Analyzer</h1>
+                <p class="subtitle">SUBMODULE-POS/CHECK LEXICON</p>
+            </div>
+            
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="form-group">
+                    <label for="textInput" class="label">Enter Tamil Text</label>
+                    <textarea 
+                        id="textInput" 
+                        class="textarea" 
+                        placeholder="தமிழ் வாக்கிய உள்ளிடவும் / Type Tamil text here..."
+                        rows="4"></textarea>
+                    <div class="button-group">
+                        <button id="parseBtn" class="btn btn-primary">Parse</button>
+                        <button id="clearBtn" class="btn btn-secondary">Clear</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Processing...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error hidden"></div>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <h2 class="results-title">Morphological Analysis</h2>
+                <div id="resultsList" class="results-list"></div>
+            </section>
+
+            <!-- Statistics -->
+            <section id="statsSection" class="stats-section hidden">
+                <h3>Analysis Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalWords">0</div>
+                        <div class="stat-label">Total Words</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="foundWords">0</div>
+                        <div class="stat-label">Found</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="guessedWords">0</div>
+                        <div class="stat-label">Guessed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="unknownWords">0</div>
+                        <div class="stat-label">Unknown</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html> 

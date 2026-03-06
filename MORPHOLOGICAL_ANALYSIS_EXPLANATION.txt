@@ -1,0 +1,475 @@
+================================================================================
+MORPHOLOGICAL ANALYSIS - OUTPUT EXPLANATION & METHODOLOGY
+================================================================================
+
+## OVERVIEW: What is Morphological Analysis?
+
+Morphological analysis breaks down words into their smallest meaningful units 
+(morphemes) - roots, stems, and affixes (prefixes, suffixes). It reveals the 
+internal structure and grammatical composition of words.
+
+================================================================================
+## OUTPUT FIELDS EXPLAINED
+================================================================================
+
+For each analyzed word, you'll see:
+
+┌─────────────────────────────────────────────────────────────┐
+│ WORD: நான்                                                   │
+│ Stanza POS Tag: PRON (Pronoun)                              │
+│ Status: Unknown (Not in lexicon)                            │
+│                                                             │
+│ ANALYSIS:                                                   │
+│   Lemma: _          → Root word form (underscore = unknown) │
+│   POS: PRON         → Part of speech classification         │
+│   Tags: _           → Morphological features/suffixes       │
+└─────────────────────────────────────────────────────────────┘
+
+### Field Definitions:
+
+1. **WORD**
+   - The actual Tamil word being analyzed
+   - As it appears in the text
+
+2. **Stanza POS Tag**
+   - Part-of-Speech assigned by Stanza NLP
+   - Categories: NOUN, VERB, ADJ, ADV, PRON, PROPN, PUNCT, NUM, etc.
+   - Helps identify word type before deep analysis
+
+3. **Status**
+   - "Found in Lexicon" = Word exists in loaded Tamil lexicons
+   - "Unknown" = Word not found in lexicons
+   - "Punctuation" = Special punctuation marks
+   - "Numeric" = Numbers
+   - "English" = Non-Tamil text
+
+4. **Lemma**
+   - The base/root form of the word
+   - The canonical form used in dictionaries
+   - "_" (underscore) = Root could not be determined
+
+5. **Analysis POS**
+   - Part-of-speech of the lemma (root word)
+   - May differ from Stanza's POS if word is inflected
+
+6. **Morphological Tags**
+   - Grammatical suffixes and features
+   - "_" = No suffix (word is in base form)
+   - Examples: "ல்" (locative), "கள்" (plural), "கிறது" (present tense)
+
+================================================================================
+## REAL EXAMPLE WALKTHROUGH
+================================================================================
+
+SENTENCE: நான் ஓர் மாணவன். (I am a student.)
+
+───────────────────────────────────────────────────────────────────────────────
+
+WORD 1: நான் (I)
+    ├─ Stanza POS: PRON (First person pronoun)
+    ├─ Status: Unknown
+    ├─ Reason: Pronouns often aren't in noun lexicons
+    └─ Analysis:
+        ├─ Lemma: _ (no root found)
+        ├─ POS: PRON
+        └─ Tags: _ (no suffixes identified)
+    
+    MEANING: Personal pronoun, subject of sentence
+    ENGLISH: "I" / "me"
+
+───────────────────────────────────────────────────────────────────────────────
+
+WORD 2: ஓர் (a/one)
+    ├─ Stanza POS: ADV (Adverb)
+    ├─ Status: Found in Lexicon
+    ├─ Reason: Found as stored word in lexicon
+    └─ Analysis:
+        ├─ Lemma: ஓர் (same as word - base form)
+        ├─ POS: VERB (morpheme stored as verb)
+        └─ Tags: _ (no suffixes)
+    
+    MEANING: Numeral/article meaning "one" or "a"
+    USAGE: Indefinite article
+    NOTE: Stanza classified as ADV, lexicon classified as VERB
+
+───────────────────────────────────────────────────────────────────────────────
+
+WORD 3: மாணவன் (student)
+    ├─ Stanza POS: NOUN
+    ├─ Status: Found in Lexicon
+    ├─ Reason: Direct match in noun lexicon
+    └─ Analysis:
+        ├─ Lemma: மாணவன் (base form)
+        ├─ POS: NOUN
+        └─ Tags: _ (no inflection suffix)
+    
+    MEANING: Student (masculine singular)
+    FORMATION: Root word, no morpheme breakdown
+    LEXICON: Stored exactly in noun lexicon
+
+───────────────────────────────────────────────────────────────────────────────
+
+WORD 4: . (period)
+    ├─ Stanza POS: PUNCT
+    ├─ Status: Punctuation
+    └─ Analysis:
+        ├─ Lemma: _ (punctuation)
+        ├─ POS: PUNCT
+        └─ Tags: period (type of punctuation)
+    
+    MEANING: Sentence end marker
+    FUNCTION: Syntactic boundary
+
+================================================================================
+## SECOND EXAMPLE - WORD WITH MORPHEME BREAKDOWN
+================================================================================
+
+WORD: விளையாடுகிறது (is playing)
+    ├─ Stanza POS: VERB
+    ├─ Status: Found in Lexicon
+    └─ Analysis - MULTIPLE OPTIONS:
+    
+    ANALYSIS 1:
+        ├─ Lemma: விளையாடுகிறது
+        ├─ POS: VERB
+        └─ Tags: _ (whole word as stored)
+    
+    ANALYSIS 2 (Morpheme Breakdown):
+        ├─ Root: விளையாடு (to play) + 
+        ├─ Suffix: கிறது (present tense, neuter singular)
+        ├─ POS: VERB
+        └─ Tags: கிறது
+    
+    STRUCTURE: ROOT + SUFFIX
+    ────────────────────────────────────
+    விளையாடு    +    கிறது
+    (play)      +    (present continuous)
+    ────────────────────────────────────
+    
+    MEANING: "is playing" (present continuous action)
+    WHY 2 ANALYSES?: 
+        - The full word exists in lexicon (Analysis 1)
+        - But it can be decomposed into root + suffix (Analysis 2)
+        - Both are valid; Analysis 2 shows morphological structure
+
+================================================================================
+## METHODOLOGY - HOW THE ANALYZER WORKS
+================================================================================
+
+The ThamizhiMorph analyzer uses a 3-STAGE PIPELINE:
+
+┌──────────────────────────────────────────────────────────────────┐
+│ STAGE 1: NLP TOKENIZATION & POS TAGGING                          │
+├──────────────────────────────────────────────────────────────────┤
+│ Tool: Stanza (Stanford NLP for Tamil)                            │
+│ Input: Raw Tamil text                                            │
+│ Output: Tokenized words + POS tags                               │
+│                                                                  │
+│ Example:                                                         │
+│ "நான் ஓர் மாணவன்." → [நான்(PRON), ஓர்(ADV), மாணவன்(NOUN), .(PUNCT)] │
+└──────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────┐
+│ STAGE 2: LEXICON LOOKUP                                          │
+├──────────────────────────────────────────────────────────────────┤
+│ Source Data:                                                     │
+│   • Noun Lexicon: 68,018 words from Lexicons/ directory          │
+│   • Verb Lexicon: 1,686,945 words from Generated-Verbs/          │
+│   • Adjective/Adverb: Embedded in above                          │
+│                                                                  │
+│ Process:                                                         │
+│   1. Check if word exists EXACTLY in any lexicon                 │
+│   2. If found: Extract as-is (Lemma = Word)                      │
+│   3. If not found: Mark as "Unknown"                             │
+│                                                                  │
+│ Result: "Found in Lexicon" OR "Unknown"                          │
+└──────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────┐
+│ STAGE 3: MORPHEME SEGMENTATION (SUFFIX MATCHING)                 │
+├──────────────────────────────────────────────────────────────────┤
+│ If word not found in exact lexicon form:                         │
+│ Try to split ROOT + SUFFIX                                      │
+│                                                                  │
+│ Tamil Common Suffixes Checked:                                   │
+│                                                                  │
+│ CASE MARKERS (for nouns):                                        │
+│   கள் → plural              etc., பெண்கள் (women)               │
+│   ஐ → accusative            விளையாட்டை (game-OBJ)              │
+│   க்கு → dative              பள்ளிக்குச் (to school)             │
+│   ஆல் → instrumental         பேனாவால் (with pen)                │
+│   இல் → locative             வீட்டில் (in house)                │
+│                                                                  │
+│ VERB CONJUGATION SUFFIXES:                                       │
+│   கிறது → present, neuter    விளையாடுகிறது (is playing)        │
+│   ட்டு → past tense           சென்றடி (went)                    │
+│   ப்பு → infinitive           சாப்பிடப்பு (to eat)                │
+│   வேண்டும் → necessity        சாப்பிடவேண்டும் (must eat)         │
+│                                                                  │
+│ ADJECTIVE/ADVERB SUFFIXES:                                       │
+│   ஆ → adjectival              நேரமாக (proper way)               │
+│   ஆக → adverbial              மிக (very)                        │
+│                                                                  │
+│ Segmentation Algorithm:                                          │
+│   For each suffix in order:                                      │
+│     IF word ends with suffix AND                                 │
+│        (root in noun lexicon OR root in verb lexicon)            │
+│     THEN: Return ROOT + SUFFIX split                             │
+│                                                                  │
+│ Result: Root lemma + Morphological tag (suffix)                  │
+└──────────────────────────────────────────────────────────────────┘
+
+================================================================================
+## COMPLETE ANALYSIS FLOW - VISUAL
+================================================================================
+
+INPUT TEXT: "குழந்தை விளையாடுகிறது"
+           (The child is playing)
+
+        ↓ STAGE 1: Tokenization & POS Tagging (Stanza)
+        
+    Word: குழந்தை          Word: விளையாடுகிறது
+    POS: NOUN              POS: VERB
+    
+        ↓ STAGE 2: Lexicon Lookup
+        
+    Found in Lexicon?      Found in Lexicon?
+    → YES                  → YES (full word exists)
+    Exact Match!           But also Check for Morphemes
+    
+        ↓ STAGE 3: Morpheme Segmentation
+        
+    Already matched        Try suffix matching:
+    Lemma: குழந்தை         Word: விளையாடுகிறது
+    No Morphemes           Ends with "கிறது"?
+                           Root: விளையாடு
+                           Is விளையாடு in lexicon? YES!
+                           → SEGMENTATION SUCCESS
+                           Root: விளையாடு
+                           Suffix: கிறது
+
+        ↓ FINAL OUTPUT
+        
+    ┌──────────────────────────────────────────┐
+    │ குழந்தை (child)                          │
+    │ ├─ Lemma: குழந்தை                        │
+    │ ├─ POS: NOUN                            │
+    │ └─ Tags: _ (no suffix)                  │
+    │                                          │
+    │ விளையாடுகிறது (is playing)               │
+    │ ├─ Lemma (Root): விளையாடு                │
+    │ ├─ POS: VERB                            │
+    │ ├─ Suffix: கிறது (present tense)        │
+    │ └─ Full Meaning: play + present-tense   │
+    │    = "is playing"                       │
+    └──────────────────────────────────────────┘
+
+================================================================================
+## INTERPRETATION GUIDE - WHAT RESULTS MEAN
+================================================================================
+
+RESULT TYPE 1: "Found in Lexicon" (Lemma has value)
+    ├─ Meaning: Word recognized in Tamil dictionary
+    ├─ Lemma: Root/base form of the word
+    ├─ Reliability: HIGH - Direct lexicon match
+    └─ Action: Use as-is for translation/analysis
+
+RESULT TYPE 2: "Unknown" (Lemma = _)
+    ├─ Meaning: Word not in loaded lexicons OR pronunciation variant
+    ├─ Reason: Could be:
+    │   • New/rare word
+    │   • Proper noun
+    │   • Spelling variant
+    │   • Needs morpheme analysis
+    ├─ Reliability: MEDIUM - May need manual lookup
+    └─ Action: Request user manual verification OR use Stanza POS
+
+RESULT TYPE 3: Multiple Analyses
+    ├─ Meaning: Word can be segmented into root + suffix
+    ├─ Analysis 1: Word as stored in lexicon (whole form)
+    ├─ Analysis 2: Word broken into morphemes (root + suffix)
+    ├─ Reliability: BOTH VALID - Different perspectives
+    └─ Action: Use Analysis 2 for deep linguistic structure
+
+RESULT TYPE 4: Punctuation/Special
+    ├─ Word: . , ! ? ( ) etc.
+    ├─ Status: Punctuation
+    ├─ Tag: Specifies punctuation type (period, comma, etc.)
+    └─ Action: Use for syntax/parsing
+
+================================================================================
+## PRACTICAL EXAMPLES WITH EXPLANATIONS
+================================================================================
+
+EXAMPLE 1: Simple Word
+─────────────────────────────────────────────────────────────────
+WORD: மரம் (tree)
+Stanza POS: NOUN
+Status: Found in Lexicon
+Analysis:
+  └─ Lemma: மரம் | POS: NOUN | Tags: _
+
+EXPLANATION:
+  • Simple noun in singular form
+  • No inflection or suffix attached
+  • Found directly in noun lexicon
+  • No morpheme breakdown needed
+  • Confidence: 100%
+
+EXAMPLE 2: Plural Noun
+─────────────────────────────────────────────────────────────────
+WORD: மரங்கள் (trees)
+Stanza POS: NOUN
+Status: Unknown (full word not in lexicon)
+Analysis:
+  ├─ Lemma: மரம் | POS: NOUN | Tags: கள्
+  └─ MORPHEME BREAKDOWN:
+     Root (மரம்) + Plural Suffix (கள்) = Trees
+
+EXPLANATION:
+  • Word ends with "கள்" (plural marker)
+  • Root "மரம்" found in noun lexicon
+  • Analyzer decomposed: மரம் (tree) + கள் (plural)
+  • Result: "trees" (multiple units)
+  • Confidence: HIGH (root + known suffix)
+
+EXAMPLE 3: Verb Conjugation
+─────────────────────────────────────────────────────────────────
+WORD: சாப்பிடுகிறான் (he is eating)
+Stanza POS: VERB
+Status: Found in Lexicon
+Analysis 1:
+  └─ Lemma: சாப்பிடுகிறான் | POS: VERB | Tags: _
+Analysis 2:
+  └─ Root: சாப்பிடு | Suffix: கிறான் | Tags: Present-3rd-singular
+
+EXPLANATION:
+  • Full form stored in lexicon (Analysis 1)
+  • But morpheme breakdown available (Analysis 2)
+  • Segmentation: சாப்பிடு (eat) + கிறான் (present, 3rd person, masc)
+  • Tense: Present continuous
+  • Gender/Number: Masculine/Singular
+  • Person: 3rd person
+  • English: "He is eating"
+
+EXAMPLE 4: Unknown Word
+─────────────────────────────────────────────────────────────────
+WORD: புத்தகம் (book)
+Stanza POS: NOUN
+Status: Unknown
+Analysis:
+  └─ Lemma: _ | POS: NOUN | Tags: _
+
+WHY UNKNOWN?
+  • Word not in loaded noun lexicon
+  • Could not segment into root + suffix
+  • Stanza identified it as NOUN based on context
+  • Recommendation: May be new word or need updated lexicon
+
+RESOLUTION:
+  • Use Stanza POS (NOUN) as valid classification
+  • Word meaning likely inferrable from context
+  • Add to lexicon manually if frequently used
+
+================================================================================
+## KEY INSIGHTS & USE CASES
+================================================================================
+
+WHAT THIS ANALYSIS REVEALS:
+
+1. WORD STRUCTURE (Morphology)
+   ├─ Root vs. Affixes
+   ├─ Inflectional patterns
+   └─ Morpheme combinations
+
+2. GRAMMATICAL FEATURES
+   ├─ Part of Speech (NOUN, VERB, ADJ, etc.)
+   ├─ Number (singular/plural)
+   ├─ Gender (masculine/feminine/neuter)
+   ├─ Tense (past/present/future)
+   ├─ Person (1st/2nd/3rd)
+   └─ Case (nominative/accusative/dative/etc.)
+
+3. CANONICAL FORM
+   ├─ Lemma (dictionary form)
+   ├─ Root meaning
+   └─ Base form for lookups
+
+4. LINGUISTIC INSIGHTS
+   ├─ How Tamil builds words
+   ├─ Suffix-based inflection system
+   ├─ Agglutinative language properties
+   └─ Morpheme order patterns
+
+USE CASES:
+
+1. MACHINE TRANSLATION
+   ├─ Need roots for translation lookup
+   └─ Handle inflections separately
+
+2. INFORMATION RETRIEVAL
+   ├─ Normalize inflected forms to lemma
+   └─ Improve search accuracy
+
+3. NATURAL LANGUAGE UNDERSTANDING
+   ├─ Extract semantic features
+   ├─ Understand sentence structure
+   └─ Identify relationships
+
+4. TAMIL LANGUAGE LEARNING
+   ├─ Understand word formation
+   ├─ Learn morpheme patterns
+   └─ Build vocabulary systematically
+
+5. TEXT MINING & ANALYSIS
+   ├─ Word frequency normalization
+   ├─ Topic extraction
+   └─ Sentiment analysis
+
+================================================================================
+## STATUS LEGEND
+================================================================================
+
+Unknown
+├─ Word not found in any lexicon
+├─ No morpheme segmentation successful
+└─ Use Stanza POS as classifier
+
+Found in Lexicon
+├─ Word exists exactly as stored
+├─ Retrieved directly
+└─ High confidence analysis
+
+Punctuation
+├─ Sentence/word delimiters
+├─ Grammatical marks
+└─ Special character analysis
+
+Numeric
+├─ Numbers and numerical expressions
+└─ Quantity measurements
+
+English
+├─ Non-Tamil words
+├─ Foreign language text
+└─ Loanwords not Tamilized
+
+================================================================================
+## SUMMARY
+================================================================================
+
+MORPHOLOGICAL ANALYSIS OUTPUT shows:
+• What each word means (Lemma)
+• What part of speech it is (POS)
+• How it's constructed (Morphological Tags)
+• Whether root+suffix breakdown is possible
+
+METHODOLOGY uses:
+1. Stanza NLP for initial tokenization & POS tagging
+2. Lexicon lookup (68K nouns, 1.6M verbs)
+3. Suffix pattern matching for morpheme decomposition
+
+This reveals the internal structure of Tamil words and enables deeper
+linguistic analysis, translation, and understanding of the language.
+
+================================================================================
